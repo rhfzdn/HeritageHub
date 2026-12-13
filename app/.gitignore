@@ -1,0 +1,25 @@
+/build# Android build directories
+      .gradle/
+      build/
+      app/build/
+
+      # Local machine configuration
+      local.properties
+
+      # Signing credentials
+      *.jks
+      *.keystore
+      key.properties
+      keystore.properties
+
+      # Environment variables
+      .env
+      .env.*
+
+      # Generated application packages
+      *.apk
+      *.aab
+
+      # IDE configuration
+      .idea/
+      *.iml

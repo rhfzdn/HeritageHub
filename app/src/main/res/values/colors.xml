@@ -1,0 +1,21 @@
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#0B5226</color>
+    <color name="primary_dark">#073B1B</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="sage">#E4ECDF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="variant">#F7F9F6</color>
+    <color name="ink">#181818</color>
+    <color name="muted">#5F6360</color>
+    <color name="border">#DADFDA</color>
+    <color name="divider">#E5E7E5</color>
+    <color name="success_bg">#E4ECDF</color>
+    <color name="success">#0B5226</color>
+    <color name="warning_bg">#FFF3D9</color>
+    <color name="warning">#805000</color>
+    <color name="error_bg">#FDECEC</color>
+    <color name="error_text">#B3261E</color>
+</resources>

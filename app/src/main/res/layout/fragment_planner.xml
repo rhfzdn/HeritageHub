@@ -1,0 +1,79 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/plannerScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout style="@style/Page" android:focusableInTouchMode="true">
+        <TextView style="@style/Title" android:text="@string/planner" />
+        <TextView style="@style/Support" android:text="@string/intro" />
+        <TextView style="@style/Label" android:labelFor="@+id/groupsInput"
+            android:text="@string/groups" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/groupsBox" style="@style/Field">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/groupsInput" style="@style/NumberInput"
+                android:hint="@string/groups_hint" android:imeOptions="actionNext" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/Label" android:labelFor="@+id/startInput"
+            android:text="@string/start" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/startBox" style="@style/Field">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/startInput" style="@style/NumberInput"
+                android:inputType="none" android:clickable="true"
+                android:cursorVisible="false" android:drawableEnd="@drawable/ic_clock" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/Section" android:text="@string/stations" />
+        <TextView style="@style/Support" android:text="@string/station_help" />
+        <com.google.android.material.card.MaterialCardView style="@style/Panel">
+            <LinearLayout style="@style/Block">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton style="@style/Compact"
+                        android:id="@+id/selectAll" android:text="@string/select_all" />
+                    <com.google.android.material.button.MaterialButton style="@style/Compact"
+                        android:id="@+id/clearAll" android:text="@string/clear_all" />
+                </LinearLayout>
+                <View style="@style/Rule" />
+                <LinearLayout android:id="@+id/choices" style="@style/Block"
+                    android:padding="@dimen/small" />
+                <TextView style="@style/Support" android:id="@+id/counter"
+                    android:padding="@dimen/card" android:background="@color/variant"
+                    android:accessibilityLiveRegion="polite" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView style="@style/Support" android:id="@+id/stationError"
+            android:text="@string/choose"
+            android:visibility="gone" android:accessibilityLiveRegion="polite"
+            android:textColor="@color/error_text" />
+        <TextView style="@style/Section" android:text="@string/timing" />
+        <TextView style="@style/Label" android:labelFor="@+id/visitInput"
+            android:text="@string/visit" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/visitBox" style="@style/Field"
+            app:helperText="@string/visit_help">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/visitInput" style="@style/NumberInput"
+                android:hint="@string/visit_hint" android:imeOptions="actionNext" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/Label" android:labelFor="@+id/transitionInput"
+            android:text="@string/transition" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/transitionBox" style="@style/Field"
+            app:helperText="@string/transition_help">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/transitionInput" style="@style/NumberInput"
+                android:hint="@string/transition_hint" android:imeOptions="actionNext" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/Label" android:labelFor="@+id/availableInput"
+            android:text="@string/available" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/availableBox" style="@style/Field"
+            app:helperText="@string/available_help">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/availableInput" style="@style/NumberInput"
+                android:hint="@string/available_hint" android:imeOptions="actionDone" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton style="@style/PrimaryButton"
+            android:id="@+id/generate" android:text="@string/generate" />
+        <com.google.android.material.button.MaterialButton style="@style/SecondaryButton"
+            android:id="@+id/reset" android:text="@string/reset" />
+    </LinearLayout>
+</ScrollView>

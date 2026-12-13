@@ -1,0 +1,20 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Panel">
+    <LinearLayout style="@style/Block">
+        <LinearLayout android:id="@+id/roundHeader" android:minHeight="@dimen/touch"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/sage" android:gravity="center_vertical"
+            android:padding="@dimen/card">
+            <TextView style="@style/Heading" android:id="@+id/roundNumber"
+                android:layout_width="0dp" android:layout_weight="2" />
+            <TextView style="@style/Body" android:id="@+id/interval"
+                android:layout_width="0dp" android:layout_weight="3"
+                android:gravity="end" android:textColor="@color/primary" />
+            <ImageView android:id="@+id/arrow" android:visibility="gone"
+                android:layout_width="@dimen/icon" android:layout_height="@dimen/icon"
+                android:layout_marginStart="@dimen/small" android:src="@drawable/ic_expand"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout style="@style/Block" android:id="@+id/assignments"
+            android:paddingStart="@dimen/card" android:paddingEnd="@dimen/card" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

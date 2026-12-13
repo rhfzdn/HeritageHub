@@ -1,0 +1,12 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@+id/summary"
+        style="@style/Panel" app:strokeWidth="0dp">
+        <LinearLayout style="@style/Block" android:padding="@dimen/card">
+            <TextView android:id="@+id/status" android:drawablePadding="@dimen/small" style="@style/Heading"
+                android:textSize="@dimen/brand" android:layout_marginBottom="@dimen/small" />
+            <LinearLayout android:id="@+id/details" style="@style/Block" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <LinearLayout android:id="@+id/roundList" style="@style/Block" />
+ </merge>

@@ -1,0 +1,22 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/aboutScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout style="@style/Page" android:focusableInTouchMode="true">
+        <TextView style="@style/Title" android:text="@string/about" />
+        <com.google.android.material.card.MaterialCardView style="@style/Panel">
+            <LinearLayout style="@style/Block" android:padding="@dimen/card">
+                <TextView style="@style/Heading" android:text="@string/app_name" />
+                <TextView style="@style/Support" android:id="@+id/version" />
+                <TextView android:id="@+id/purpose" style="@style/Body"
+                    android:layout_marginTop="@dimen/card" android:lineSpacingExtra="@dimen/tiny" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView style="@style/Panel">
+            <LinearLayout style="@style/Block" android:padding="@dimen/card">
+                <TextView style="@style/Heading" android:text="@string/disclaimer_title" />
+                <TextView android:id="@+id/disclaimer" style="@style/Body"
+                    android:layout_marginTop="@dimen/gap" android:lineSpacingExtra="@dimen/tiny" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

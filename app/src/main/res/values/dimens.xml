@@ -1,0 +1,19 @@
+<resources>
+    <dimen name="screen">20dp</dimen>
+    <dimen name="section">24dp</dimen>
+    <dimen name="card">16dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="small">8dp</dimen>
+    <dimen name="tiny">4dp</dimen>
+    <dimen name="radius">12dp</dimen>
+    <dimen name="touch">48dp</dimen>
+    <dimen name="button">54dp</dimen>
+    <dimen name="logo">32dp</dimen>
+    <dimen name="icon">24dp</dimen>
+    <dimen name="brand">20sp</dimen>
+    <dimen name="title">28sp</dimen>
+    <dimen name="heading">18sp</dimen>
+    <dimen name="label">15sp</dimen>
+    <dimen name="body">16sp</dimen>
+    <dimen name="support">14sp</dimen>
+</resources>

@@ -1,0 +1,38 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/savedScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout style="@style/Page" android:focusableInTouchMode="true">
+        <TextView style="@style/Title" android:text="@string/saved" />
+        <TextView android:id="@+id/savedIntro" style="@style/Support" android:text="@string/saved_intro" />
+        <com.google.android.material.card.MaterialCardView android:id="@+id/emptyCard"
+            android:visibility="gone" style="@style/Panel" app:cardBackgroundColor="@color/variant">
+            <LinearLayout style="@style/Page" android:gravity="center_horizontal">
+                <ImageView android:layout_width="@dimen/touch" android:layout_height="@dimen/touch"
+                    android:src="@drawable/ic_saved" android:importantForAccessibility="no" />
+                <TextView style="@style/Section" android:gravity="center" android:text="@string/empty" />
+                <TextView style="@style/Support" android:gravity="center" android:text="@string/empty_help" />
+                <com.google.android.material.button.MaterialButton style="@style/PrimaryButton"
+                    android:id="@+id/go" android:text="@string/go" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:id="@+id/unreadable" style="@style/Body" android:visibility="gone"
+            android:layout_marginTop="@dimen/section" android:textColor="@color/error_text"
+            android:text="@string/restore_failure" />
+        <LinearLayout android:id="@+id/savedContent" style="@style/Block" android:visibility="gone">
+            <TextView android:id="@+id/timestamp" style="@style/Support"
+                android:layout_marginTop="@dimen/gap" />
+            <include layout="@layout/schedule_content" />
+            <com.google.android.material.button.MaterialButton style="@style/PrimaryButton"
+                android:id="@+id/shareSchedule" android:text="@string/share_schedule"
+                app:icon="@drawable/ic_share" app:iconGravity="textStart" app:iconTint="@color/on_primary" />
+            <com.google.android.material.button.MaterialButton style="@style/SecondaryButton"
+                android:id="@+id/copySchedule" android:text="@string/copy_schedule"
+                app:icon="@drawable/ic_copy" app:iconGravity="textStart" />
+            <com.google.android.material.button.MaterialButton style="@style/SecondaryButton"
+                android:id="@+id/loadPlan" android:text="@string/load" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton style="@style/SecondaryButton"
+            android:id="@+id/deletePlan" android:text="@string/delete_plan" android:visibility="gone"
+            android:textColor="@color/error_text" app:strokeColor="@color/error_text" />
+    </LinearLayout>
+</ScrollView>
