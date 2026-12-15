@@ -2,7 +2,6 @@ package com.example.stesenwarisan
 
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -84,21 +83,5 @@ class MainActivity : AppCompatActivity() {
         val snackbar = Snackbar.make(findViewById(R.id.main), message, Snackbar.LENGTH_SHORT)
         if (navigation.isShown) snackbar.setAnchorView(navigation)
         snackbar.show()
-    }
-}
-
-class AboutFragment : Fragment(R.layout.fragment_about) {
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val context = requireContext()
-        val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
-        view.findViewById<TextView>(R.id.version).text = getString(R.string.version, version)
-        val appName = getString(R.string.app_name)
-        view.findViewById<TextView>(R.id.purpose).text = getString(R.string.purpose, appName)
-        view.findViewById<TextView>(R.id.disclaimer).text = getString(R.string.disclaimer, appName)
-        val details = AcademicDetails.read { context.assets.open("academic.properties") } ?: return
-        view.findViewById<TextView>(R.id.fullName).text = details.fullName
-        view.findViewById<TextView>(R.id.studentId).text = details.studentId
-        view.findViewById<TextView>(R.id.academicGroup).text = details.group
-        view.findViewById<View>(R.id.academicCard).isVisible = true
     }
 }

@@ -2,8 +2,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/savedScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
     <LinearLayout style="@style/Page" android:focusableInTouchMode="true">
-        <TextView style="@style/Title" android:text="@string/saved" />
-        <TextView android:id="@+id/savedIntro" style="@style/Support" android:text="@string/saved_intro" />
+        <TextView style="@style/Title" android:gravity="center" android:text="@string/saved" />
+        <TextView android:id="@+id/savedIntro" style="@style/Support"
+            android:gravity="center" android:text="@string/saved_intro" />
         <com.google.android.material.card.MaterialCardView android:id="@+id/emptyCard"
             android:visibility="gone" style="@style/Panel" app:cardBackgroundColor="@color/variant">
             <LinearLayout style="@style/Page" android:gravity="center_horizontal">

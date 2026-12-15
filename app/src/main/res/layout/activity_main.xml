@@ -2,20 +2,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical">
-    <LinearLayout android:id="@+id/brandBar"
-        android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
-        android:paddingStart="@dimen/screen" android:paddingEnd="@dimen/screen"
+    <FrameLayout android:id="@+id/brandBar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
         android:paddingTop="@dimen/small" android:paddingBottom="@dimen/small">
         <ImageButton android:id="@+id/back"
+            android:layout_gravity="start|center_vertical"
             android:layout_width="@dimen/touch" android:layout_height="@dimen/touch"
             android:src="@drawable/ic_back" android:contentDescription="@string/back"
             android:background="?attr/selectableItemBackgroundBorderless" android:visibility="gone" />
-        <ImageView android:layout_width="@dimen/logo" android:layout_height="@dimen/logo"
-            android:src="@drawable/ic_house" android:importantForAccessibility="no" />
-        <TextView style="@style/Heading" android:text="@string/app_name"
-            android:layout_marginStart="@dimen/small" android:textSize="@dimen/brand"
-            android:textColor="@color/primary" />
-    </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center_vertical"
+            android:layout_marginStart="@dimen/touch" android:layout_marginEnd="@dimen/touch">
+            <ImageView android:layout_width="@dimen/logo" android:layout_height="@dimen/logo"
+                android:src="@drawable/ic_house" android:importantForAccessibility="no" />
+            <TextView style="@style/Heading" android:text="@string/app_name"
+                android:layout_width="wrap_content" android:gravity="center"
+                android:layout_marginStart="@dimen/small" android:textSize="@dimen/brand"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+    </FrameLayout>
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/content" android:layout_weight="1"
         android:layout_width="match_parent" android:layout_height="0dp" />

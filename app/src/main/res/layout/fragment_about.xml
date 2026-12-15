@@ -1,37 +1,91 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/aboutScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-    <LinearLayout style="@style/Page" android:focusableInTouchMode="true">
-        <TextView style="@style/Title" android:text="@string/about" />
+    android:id="@+id/aboutScroll" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:id="@+id/aboutPage" style="@style/Page" android:focusableInTouchMode="true">
+        <TextView style="@style/Title" android:gravity="center" android:text="@string/about" />
+
         <com.google.android.material.card.MaterialCardView style="@style/Panel">
-            <LinearLayout style="@style/Block" android:padding="@dimen/card">
-                <TextView style="@style/Heading" android:text="@string/app_name" />
-                <TextView style="@style/Support" android:id="@+id/version" />
-                <TextView android:id="@+id/purpose" style="@style/Body"
-                    android:layout_marginTop="@dimen/card" android:lineSpacingExtra="@dimen/tiny" />
+            <LinearLayout style="@style/Block">
+                <LinearLayout android:id="@+id/hubHeader" style="@style/AccordionHeader">
+                    <TextView style="@style/AccordionTitle" android:text="@string/app_name"
+                        android:drawableStart="@drawable/ic_house" />
+                    <ImageView style="@style/AccordionArrow" android:id="@+id/hubArrow" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/hubContent" style="@style/AccordionContent">
+                    <TextView style="@style/Body" android:text="@string/app_name"
+                        android:fontFamily="sans-serif-medium" />
+                    <TextView style="@style/Support" android:id="@+id/version" />
+                    <TextView style="@style/AboutParagraph" android:id="@+id/purpose" />
+                    <TextView style="@style/AboutParagraph" android:text="@string/features" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/repository" />
+                    <TextView android:id="@+id/repositoryUrl" style="@style/Body"
+                        android:text="@string/repository_url" android:textColor="@color/primary"
+                        android:minHeight="@dimen/touch" android:gravity="center_vertical"
+                        android:focusable="true" android:background="?attr/selectableItemBackground" />
+                    <com.google.android.material.button.MaterialButton style="@style/SecondaryButton"
+                        android:id="@+id/viewRepository" android:text="@string/view_repository"
+                        android:layout_marginTop="@dimen/tiny" />
+                    <TextView android:id="@+id/copyright" style="@style/Support"
+                        android:layout_marginTop="@dimen/card" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.card.MaterialCardView style="@style/Panel"
-            android:id="@+id/academicCard" android:visibility="gone">
-            <LinearLayout style="@style/Block" android:padding="@dimen/card">
-                <TextView style="@style/Heading" android:text="@string/academic_details" />
-                <TextView style="@style/Support" android:text="@string/full_name"
-                    android:layout_marginTop="@dimen/gap" />
-                <TextView style="@style/Body" android:id="@+id/fullName" />
-                <TextView style="@style/Support" android:text="@string/student_id"
-                    android:layout_marginTop="@dimen/gap" />
-                <TextView style="@style/Body" android:id="@+id/studentId" />
-                <TextView style="@style/Support" android:text="@string/academic_group"
-                    android:layout_marginTop="@dimen/gap" />
-                <TextView style="@style/Body" android:id="@+id/academicGroup" />
+        <com.google.android.material.card.MaterialCardView style="@style/Panel">
+            <LinearLayout style="@style/Block">
+                <LinearLayout android:id="@+id/disclaimerHeader" style="@style/AccordionHeader">
+                    <TextView style="@style/AccordionTitle" android:text="@string/disclaimer_title"
+                        android:drawableStart="@drawable/ic_about" />
+                    <ImageView style="@style/AccordionArrow" android:id="@+id/disclaimerArrow" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/disclaimerContent" style="@style/AccordionContent">
+                    <TextView android:id="@+id/disclaimer" style="@style/AboutParagraph"
+                        android:layout_marginTop="0dp" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView style="@style/Panel">
-            <LinearLayout style="@style/Block" android:padding="@dimen/card">
-                <TextView style="@style/Heading" android:text="@string/disclaimer_title" />
-                <TextView android:id="@+id/disclaimer" style="@style/Body"
-                    android:layout_marginTop="@dimen/gap" android:lineSpacingExtra="@dimen/tiny" />
+            <LinearLayout style="@style/Block">
+                <LinearLayout android:id="@+id/academicHeader" style="@style/AccordionHeader">
+                    <TextView style="@style/AccordionTitle" android:text="@string/academic_details"
+                        android:drawableStart="@drawable/ic_academic" />
+                    <ImageView style="@style/AccordionArrow" android:id="@+id/academicArrow" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/academicContent" style="@style/AccordionContent">
+                    <LinearLayout android:id="@+id/personalDetails" style="@style/Block"
+                        android:visibility="gone">
+                        <TextView style="@style/AcademicLabel" android:text="@string/full_name" />
+                        <TextView style="@style/Body" android:id="@+id/fullName" />
+                        <TextView style="@style/AcademicLabel" android:text="@string/student_id" />
+                        <TextView style="@style/Body" android:id="@+id/studentId" />
+                        <TextView style="@style/AcademicLabel" android:text="@string/academic_group" />
+                        <TextView style="@style/Body" android:id="@+id/academicGroup" />
+                        <View style="@style/Rule" android:layout_marginTop="@dimen/card" />
+                    </LinearLayout>
+                    <TextView style="@style/AcademicLabel" android:text="@string/programme_code" />
+                    <TextView style="@style/Body" android:id="@+id/programmeCode" android:text="@string/programme_code_value" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/programme" />
+                    <TextView style="@style/Body" android:text="@string/programme_value" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/course_code" />
+                    <TextView style="@style/Body" android:text="@string/course_code_value" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/course" />
+                    <TextView style="@style/Body" android:text="@string/course_value" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/university" />
+                    <TextView style="@style/Body" android:text="@string/university_value" />
+                    <TextView style="@style/AcademicLabel" android:text="@string/campus" />
+                    <TextView style="@style/Body" android:text="@string/campus_value" />
+                </LinearLayout>
             </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView style="@style/Panel">
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/darkMode" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="@dimen/button"
+                android:padding="@dimen/card" android:gravity="center_vertical"
+                android:text="@string/dark_mode" android:textColor="@color/ink"
+                android:textSize="@dimen/heading" android:textStyle="bold"
+                android:drawableStart="@drawable/ic_moon" android:drawablePadding="@dimen/gap"
+                android:saveEnabled="false" app:switchPadding="@dimen/small" />
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 </ScrollView>

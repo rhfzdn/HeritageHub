@@ -1,0 +1,39 @@
+<resources>
+    <style name="AccordionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/button</item>
+        <item name="android:padding">@dimen/card</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+    <style name="AccordionTitle" parent="Heading">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:drawablePadding">@dimen/gap</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="AccordionArrow">
+        <item name="android:layout_width">@dimen/icon</item>
+        <item name="android:layout_height">@dimen/icon</item>
+        <item name="android:layout_marginStart">@dimen/small</item>
+        <item name="android:src">@drawable/ic_expand</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="AccordionContent" parent="Block">
+        <item name="android:paddingStart">@dimen/card</item>
+        <item name="android:paddingEnd">@dimen/card</item>
+        <item name="android:paddingBottom">@dimen/card</item>
+        <item name="android:visibility">gone</item>
+    </style>
+    <style name="AboutParagraph" parent="Body">
+        <item name="android:lineSpacingExtra">@dimen/tiny</item>
+        <item name="android:layout_marginTop">@dimen/gap</item>
+    </style>
+    <style name="AcademicLabel" parent="Support">
+        <item name="android:layout_marginTop">@dimen/gap</item>
+    </style>
+</resources>
