@@ -1,6 +1,4 @@
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
     <color name="primary">#0B5226</color>
     <color name="primary_dark">#073B1B</color>
     <color name="on_primary">#FFFFFF</color>
