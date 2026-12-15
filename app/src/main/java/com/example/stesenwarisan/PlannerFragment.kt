@@ -131,15 +131,17 @@ class PlannerFragment : Fragment(R.layout.fragment_planner) {
         )
     }
 
-    private fun errorText(field: InputField, text: String): Int {
+    private fun errorText(field: InputField, rawText: String): Int {
+        val text = rawText.trim()
         if (text.isBlank()) {
             return if (field == InputField.GROUP_COUNT) R.string.missing_groups else R.string.missing
         }
-        if (text.toIntOrNull() == null) {
+        val number = text.toIntOrNull()
+        if (number == null) {
             return if (text.all { it.isDigit() }) R.string.too_large else R.string.whole
         }
         return when (field) {
-            InputField.GROUP_COUNT -> if (text.toInt() < 1) R.string.positive_groups else R.string.too_many
+            InputField.GROUP_COUNT -> if (number < 1) R.string.positive_groups else R.string.too_many
             InputField.VISIT_MINUTES -> R.string.positive_visit
             InputField.TRANSITION_MINUTES -> R.string.positive_transition
             else -> R.string.positive_available

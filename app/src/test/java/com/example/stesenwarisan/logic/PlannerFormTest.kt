@@ -37,6 +37,8 @@ class PlannerFormTest {
 
     @Test fun referenceUsesResourceOrder() {
         val result = schedule(reference)
+        assertEquals(24L, result.totalVisitMinutes)
+        assertEquals(4L, result.totalTransitionMinutes)
         assertEquals(listOf("Drawbridge Terengganu", "Pasar Payang", "Kampung Cina"), result.input.stationNames)
         assertEquals(3, result.totalRounds)
         assertEquals(28L, result.requiredMinutes)
@@ -79,6 +81,7 @@ class PlannerFormTest {
     }
 
     @Test fun clearedSelection() {
+        assertEquals(setOf(InputField.STATIONS), reference.copy(selected = emptySet()).invalidFields(stations))
         val cleared = all.copy(selected = emptySet())
         assertEquals(emptyList<String>(), cleared.input(stations).stationNames)
         assertEquals(setOf(InputField.STATIONS), cleared.invalidFields(stations))
@@ -105,5 +108,51 @@ class PlannerFormTest {
         assertEquals(9, PlannerForm().hour)
         assertEquals(0, PlannerForm().minute)
         assertEquals(24L, schedule(reference.copy(transition = "0")).requiredMinutes)
+    }
+
+    @Test fun twoGroupsUseFourStations() {
+        val form = PlannerForm("2", "10", "3", "60", hour = 10, selected = (0..3).toSet())
+        val result = schedule(form)
+        assertEquals(4, result.totalRounds)
+        assertEquals(40L, result.totalVisitMinutes)
+        assertEquals(9L, result.totalTransitionMinutes)
+        assertEquals(49L, result.requiredMinutes)
+        assertEquals("10:49", RotationScheduler.formatTime(result.finishMinutes))
+        assertEquals(11L, result.timeMargin)
+        assertEquals(SessionStatus.FITS, result.status)
+        checkRotations(form, 8)
+    }
+
+    @Test fun fiveStationsFillTheSession() {
+        val form = PlannerForm("5", "5", "1", "29", hour = 14, selected = (0..4).toSet())
+        val result = schedule(form)
+        assertEquals(5, result.totalRounds)
+        assertEquals(25L, result.totalVisitMinutes)
+        assertEquals(4L, result.totalTransitionMinutes)
+        assertEquals(29L, result.requiredMinutes)
+        assertEquals("14:29", RotationScheduler.formatTime(result.finishMinutes))
+        assertEquals(SessionStatus.EXACT_FIT, result.status)
+        checkRotations(form, 25)
+    }
+
+    @Test fun oneMinuteSession() {
+        val form = PlannerForm("1", "1", "0", "1", hour = 8, selected = setOf(0))
+        val result = schedule(form)
+        assertEquals(1, result.totalRounds)
+        assertEquals(0L, result.totalTransitionMinutes)
+        assertEquals(1L, result.requiredMinutes)
+        assertEquals("08:01", RotationScheduler.formatTime(result.finishMinutes))
+        assertEquals(SessionStatus.EXACT_FIT, result.status)
+        checkRotations(form, 1)
+    }
+
+    @Test fun outerSpacesAreAllowedButInvalidPastesAreRejected() {
+        val padded = reference.copy(groups = " 3 ", visit = "8 ", transition = " 2", available = " 30 ")
+        assertEquals(schedule(reference), schedule(padded))
+        for (text in listOf(" ", "3.0", "1 2", "two", "-1", "0", "999999999999999")) {
+            val form = reference.copy(groups = text, visit = text, available = text)
+            assertEquals(setOf(InputField.GROUP_COUNT, InputField.VISIT_MINUTES,
+                InputField.AVAILABLE_MINUTES), form.invalidFields(stations))
+        }
     }
 }

@@ -15,11 +15,11 @@ data class PlannerForm(
         this != PlannerForm() && input(stations) != saved
 
     fun input(stations: List<String>): ScheduleInput = ScheduleInput(
-        groupCount = groups.toIntOrNull() ?: 0,
+        groupCount = groups.trim().toIntOrNull() ?: 0,
         stationNames = stations.filterIndexed { index, _ -> index in selected },
-        visitMinutes = visit.toIntOrNull() ?: 0,
-        transitionMinutes = transition.toIntOrNull() ?: -1,
-        availableMinutes = available.toIntOrNull() ?: 0,
+        visitMinutes = visit.trim().toIntOrNull() ?: 0,
+        transitionMinutes = transition.trim().toIntOrNull() ?: -1,
+        availableMinutes = available.trim().toIntOrNull() ?: 0,
         startHour = hour,
         startMinute = minute
     )
