@@ -96,6 +96,10 @@
     <string name="version">Version %1$s</string>
     <string name="purpose">%1$s helps teachers and facilitators organise school heritage exhibitions by generating conflict-free group rotation schedules and calculating the time required to complete each session.</string>
     <string name="disclaimer_title">Disclaimer</string>
+    <string name="academic_details">Academic details</string>
+    <string name="full_name">Full name</string>
+    <string name="student_id">Student ID</string>
+    <string name="academic_group">Group</string>
     <string name="disclaimer">%1$s is an educational planning utility designed for school heritage exhibitions. The listed locations are used as exhibition station labels. Generated schedules are estimates based on user-provided inputs and do not represent actual travel times, venue availability or official tourism information.</string>
     <plurals name="remaining">
         <item quantity="one">%1$d minute remaining</item>

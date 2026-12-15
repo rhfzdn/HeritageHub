@@ -95,5 +95,10 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
         val appName = getString(R.string.app_name)
         view.findViewById<TextView>(R.id.purpose).text = getString(R.string.purpose, appName)
         view.findViewById<TextView>(R.id.disclaimer).text = getString(R.string.disclaimer, appName)
+        val details = AcademicDetails.read { context.assets.open("academic.properties") } ?: return
+        view.findViewById<TextView>(R.id.fullName).text = details.fullName
+        view.findViewById<TextView>(R.id.studentId).text = details.studentId
+        view.findViewById<TextView>(R.id.academicGroup).text = details.group
+        view.findViewById<View>(R.id.academicCard).isVisible = true
     }
 }

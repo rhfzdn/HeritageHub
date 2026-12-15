@@ -6,6 +6,11 @@ app/build/
 # Local machine configuration
 local.properties
 
+# Private About details and local editor backups
+academic.properties
+academic.properties.*
+academic.properties~
+
 # Signing credentials
 *.jks
 *.keystore

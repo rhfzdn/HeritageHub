@@ -11,6 +11,21 @@
                     android:layout_marginTop="@dimen/card" android:lineSpacingExtra="@dimen/tiny" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView style="@style/Panel"
+            android:id="@+id/academicCard" android:visibility="gone">
+            <LinearLayout style="@style/Block" android:padding="@dimen/card">
+                <TextView style="@style/Heading" android:text="@string/academic_details" />
+                <TextView style="@style/Support" android:text="@string/full_name"
+                    android:layout_marginTop="@dimen/gap" />
+                <TextView style="@style/Body" android:id="@+id/fullName" />
+                <TextView style="@style/Support" android:text="@string/student_id"
+                    android:layout_marginTop="@dimen/gap" />
+                <TextView style="@style/Body" android:id="@+id/studentId" />
+                <TextView style="@style/Support" android:text="@string/academic_group"
+                    android:layout_marginTop="@dimen/gap" />
+                <TextView style="@style/Body" android:id="@+id/academicGroup" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView style="@style/Panel">
             <LinearLayout style="@style/Block" android:padding="@dimen/card">
                 <TextView style="@style/Heading" android:text="@string/disclaimer_title" />
